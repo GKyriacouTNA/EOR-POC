@@ -308,6 +308,8 @@ Each demo resets DB data by default (truncate data + seed base data), no contain
 
 Add `--no-reset` to keep current DB state. `./scripts/reset-demo-data.sh` does data-only reset. `./scripts/send-events.sh <file> [lambda|sqs]` for ad-hoc files.
 
+For presentation, see the walkthroughs in [`docs/demos/`](docs/demos/README.md). They show the JSON inputs, resulting tables, and explanations without needing to run the scripts.
+
 ### Event payload notes
 
 - Caller does not supply `changed_at`; Lambda uses a single DB `clock_timestamp()` per event for current/history/audit.
@@ -344,7 +346,7 @@ ORDER BY valid_from;
 
 SELECT version_title_id, title_code, title_text, valid_from, valid_to, is_current
 FROM history.version_title
-WHERE version_title_id = '10000000-0000-4000-8000-000000000013'
+WHERE version_title_id = '10000000-0000-4000-8000-a00000000013'
 ORDER BY valid_from;
 
 SELECT sensitivity_id, sensitivity_status, sensitivity_end, valid_from, valid_to, is_current
